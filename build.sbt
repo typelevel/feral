@@ -56,7 +56,7 @@ val Scala213 = "2.13.18"
 val Scala3 = "3.3.9"
 ThisBuild / crossScalaVersions := Seq(Scala212, Scala3, Scala213)
 
-val catsEffectVersion = "3.7.0"
+val catsEffectVersion = "3.7.1"
 val circeVersion = "0.14.17"
 val fs2Version = "3.16.0"
 val http4sVersion = "0.23.39"
@@ -64,6 +64,7 @@ val natchezVersion = "0.3.10"
 val munitVersion = "1.3.1"
 val munitCEVersion = "2.2.1"
 val scalacheckEffectVersion = "2.1.0"
+val scalaJavaTimeVersion = "2.7.0"
 
 lazy val commonSettings = Seq(
   crossScalaVersions := Seq(Scala3, Scala213)
@@ -113,7 +114,7 @@ lazy val lambda = crossProject(JSPlatform, JVMPlatform)
   .jsSettings(
     libraryDependencies ++= Seq(
       "io.circe" %%% "circe-scalajs" % circeVersion,
-      "io.github.cquiroz" %%% "scala-java-time" % "2.6.0"
+      "io.github.cquiroz" %%% "scala-java-time" % scalaJavaTimeVersion
     ),
     scalaJSLinkerConfig ~= { _.withModuleKind(ModuleKind.CommonJSModule) }
   )
@@ -262,7 +263,7 @@ lazy val googleCloudHttp4s = crossProject(JSPlatform, JVMPlatform)
   .settings(commonSettings)
   .jsSettings(
     libraryDependencies ++= Seq(
-      "io.github.cquiroz" %%% "scala-java-time" % "2.5.0"
+      "io.github.cquiroz" %%% "scala-java-time" % scalaJavaTimeVersion
     )
   )
   .jvmSettings(
@@ -291,7 +292,7 @@ lazy val googleCloud = crossProject(JSPlatform, JVMPlatform)
   .settings(commonSettings)
   .jsSettings(
     libraryDependencies ++= Seq(
-      "io.github.cquiroz" %%% "scala-java-time" % "2.5.0"
+      "io.github.cquiroz" %%% "scala-java-time" % scalaJavaTimeVersion
     )
   )
   .jvmSettings(
