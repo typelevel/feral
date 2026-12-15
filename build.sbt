@@ -39,9 +39,9 @@ ThisBuild / githubWorkflowBuildMatrixAdditions ~= { matrix =>
 
 ThisBuild / githubWorkflowBuildPreamble +=
   WorkflowStep.Use(
-    UseRef.Public("actions", "setup-node", "v4"),
-    name = Some("Setup NodeJS v20 LTS"),
-    params = Map("node-version" -> "20"),
+    UseRef.Public("actions", "setup-node", "v7"),
+    name = Some("Setup NodeJS v24 LTS"),
+    params = Map("node-version" -> "24"),
     cond = Some("matrix.project == 'rootJS'")
   )
 

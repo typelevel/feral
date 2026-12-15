@@ -83,11 +83,11 @@ jobs:
         if: matrix.java == 'corretto@17' && steps.setup-java-corretto-17.outputs.cache-hit == 'false'
         run: sbt +update
 
-      - name: Setup NodeJS v20 LTS
+      - name: Setup NodeJS v24 LTS
         if: matrix.project == 'rootJS'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Check that workflows are up to date
         run: sbt githubWorkflowCheck
