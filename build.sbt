@@ -191,7 +191,7 @@ lazy val examples = crossProject(JSPlatform, JVMPlatform)
       "org.http4s" %%% "http4s-ember-client" % http4sVersion,
       "org.tpolecat" %%% "natchez-xray" % natchezVersion,
       "org.tpolecat" %%% "natchez-http4s" % "0.6.2",
-      "org.tpolecat" %%% "skunk-core" % "0.6.5"
+      "org.tpolecat" %%% "skunk-core" % "1.0.0"
     )
   )
   .settings(commonSettings)
