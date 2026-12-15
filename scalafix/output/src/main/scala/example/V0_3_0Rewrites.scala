@@ -4,8 +4,8 @@ package example
 import cats.effect.Concurrent
 import feral.lambda.events.ApiGatewayProxyStructuredResultV2
 import org.http4s.HttpApp
-import feral.lambda.{ ApiGatewayProxyInvocationV2, DynamoDbStreamInvocation, Invocation, S3BatchInvocation, SnsInvocation, SqsInvocation }
-import feral.lambda.events.{ ApiGatewayProxyEvent, ApiGatewayProxyResult }
+import feral.lambda.{ApiGatewayProxyInvocationV2, DynamoDbStreamInvocation, Invocation, S3BatchInvocation, SnsInvocation, SqsInvocation}
+import feral.lambda.events.{ApiGatewayProxyEvent, ApiGatewayProxyResult}
 import feral.lambda.http4s.ApiGatewayProxyHandlerV2
 // format: on
 
