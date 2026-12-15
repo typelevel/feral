@@ -56,7 +56,7 @@ val Scala213 = "2.13.18"
 val Scala3 = "3.3.9"
 ThisBuild / crossScalaVersions := Seq(Scala212, Scala3, Scala213)
 
-val catsEffectVersion = "3.6.4"
+val catsEffectVersion = "3.7.0"
 val circeVersion = "0.14.15"
 val fs2Version = "3.16.0"
 val http4sVersion = "0.23.39"
