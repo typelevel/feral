@@ -51,14 +51,14 @@ ThisBuild / mergifyStewardConfig ~= {
   }
 }
 
-val Scala212 = "2.12.20"
-val Scala213 = "2.13.17"
-val Scala3 = "3.3.7"
+val Scala212 = "2.12.21"
+val Scala213 = "2.13.18"
+val Scala3 = "3.3.9"
 ThisBuild / crossScalaVersions := Seq(Scala212, Scala3, Scala213)
 
-val catsEffectVersion = "3.6.3"
+val catsEffectVersion = "3.6.4"
 val circeVersion = "0.14.15"
-val fs2Version = "3.12.2"
+val fs2Version = "3.16.0"
 val http4sVersion = "0.23.39"
 val natchezVersion = "0.3.8"
 val munitVersion = "1.2.0"
@@ -120,7 +120,7 @@ lazy val lambda = crossProject(JSPlatform, JVMPlatform)
   .jvmSettings(
     Test / fork := true,
     libraryDependencies ++= Seq(
-      "com.amazonaws" % "aws-lambda-java-core" % "1.4.0",
+      "com.amazonaws" % "aws-lambda-java-core" % "1.4.1",
       "co.fs2" %%% "fs2-io" % fs2Version
     )
   )
@@ -132,7 +132,7 @@ lazy val sbtLambda = project
     name := "sbt-feral-lambda",
     crossScalaVersions := Seq(Scala212),
     addSbtPlugin("org.scala-js" % "sbt-scalajs" % scalaJSVersion),
-    addSbtPlugin("io.chrisdavenport" %% "sbt-npm-package" % "0.2.0"),
+    addSbtPlugin("io.chrisdavenport" %% "sbt-npm-package" % "0.2.1"),
     buildInfoPackage := "feral.lambda.sbt",
     buildInfoKeys += organization,
     scriptedLaunchOpts := {
