@@ -60,10 +60,10 @@ val catsEffectVersion = "3.6.4"
 val circeVersion = "0.14.15"
 val fs2Version = "3.16.0"
 val http4sVersion = "0.23.39"
-val natchezVersion = "0.3.8"
+val natchezVersion = "0.3.10"
 val munitVersion = "1.2.0"
-val munitCEVersion = "2.1.0"
-val scalacheckEffectVersion = "2.1.0-RC1"
+val munitCEVersion = "2.2.1"
+val scalacheckEffectVersion = "2.1.0"
 
 lazy val commonSettings = Seq(
   crossScalaVersions := Seq(Scala3, Scala213)
@@ -100,7 +100,7 @@ lazy val lambda = crossProject(JSPlatform, JVMPlatform)
       "io.circe" %%% "circe-scodec" % circeVersion,
       "io.circe" %%% "circe-jawn" % circeVersion,
       "com.comcast" %%% "ip4s-core" % "3.7.0",
-      "org.scodec" %%% "scodec-bits" % "1.2.4",
+      "org.scodec" %%% "scodec-bits" % "1.2.5",
       "org.scalameta" %%% "munit-scalacheck" % munitVersion % Test,
       "org.typelevel" %%% "munit-cats-effect" % munitCEVersion % Test,
       "io.circe" %%% "circe-literal" % circeVersion % Test
@@ -189,7 +189,7 @@ lazy val examples = crossProject(JSPlatform, JVMPlatform)
       "org.http4s" %%% "http4s-dsl" % http4sVersion,
       "org.http4s" %%% "http4s-ember-client" % http4sVersion,
       "org.tpolecat" %%% "natchez-xray" % natchezVersion,
-      "org.tpolecat" %%% "natchez-http4s" % "0.6.1",
+      "org.tpolecat" %%% "natchez-http4s" % "0.6.2",
       "org.tpolecat" %%% "skunk-core" % "0.6.4"
     )
   )
