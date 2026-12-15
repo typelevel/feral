@@ -51,18 +51,18 @@ ThisBuild / mergifyStewardConfig ~= {
   }
 }
 
-val Scala212 = "2.12.20"
-val Scala213 = "2.13.17"
-val Scala3 = "3.3.7"
+val Scala212 = "2.12.21"
+val Scala213 = "2.13.18"
+val Scala3 = "3.3.9"
 ThisBuild / crossScalaVersions := Seq(Scala212, Scala3, Scala213)
 
-val catsEffectVersion = "3.6.3"
+val catsEffectVersion = "3.6.4"
 val circeVersion = "0.14.15"
-val fs2Version = "3.12.2"
+val fs2Version = "3.16.0"
 val http4sVersion = "0.23.33"
 val natchezVersion = "0.3.8"
 val munitVersion = "1.3.1"
-val munitCEVersion = "2.1.0"
+val munitCEVersion = "2.2.1"
 val scalacheckEffectVersion = "2.1.0-RC1"
 
 lazy val commonSettings = Seq(
@@ -76,6 +76,7 @@ lazy val root =
       lambdaHttp4s,
       lambdaCloudFormationCustomResource,
       googleCloudHttp4s,
+      googleCloud,
       examples,
       unidocs
     )
@@ -119,7 +120,7 @@ lazy val lambda = crossProject(JSPlatform, JVMPlatform)
   .jvmSettings(
     Test / fork := true,
     libraryDependencies ++= Seq(
-      "com.amazonaws" % "aws-lambda-java-core" % "1.4.0",
+      "com.amazonaws" % "aws-lambda-java-core" % "1.4.1",
       "co.fs2" %%% "fs2-io" % fs2Version
     )
   )
@@ -131,7 +132,7 @@ lazy val sbtLambda = project
     name := "sbt-feral-lambda",
     crossScalaVersions := Seq(Scala212),
     addSbtPlugin("org.scala-js" % "sbt-scalajs" % scalaJSVersion),
-    addSbtPlugin("io.chrisdavenport" %% "sbt-npm-package" % "0.2.0"),
+    addSbtPlugin("io.chrisdavenport" %% "sbt-npm-package" % "0.2.1"),
     buildInfoPackage := "feral.lambda.sbt",
     buildInfoKeys += organization,
     scriptedLaunchOpts := {
@@ -257,6 +258,35 @@ lazy val googleCloudHttp4s = crossProject(JSPlatform, JVMPlatform)
       "org.typelevel" %%% "munit-cats-effect" % munitCEVersion % Test
     ),
     tlVersionIntroduced := List("2.13", "3").map(_ -> "0.3.1").toMap
+  )
+  .settings(commonSettings)
+  .jsSettings(
+    libraryDependencies ++= Seq(
+      "io.github.cquiroz" %%% "scala-java-time" % "2.5.0"
+    )
+  )
+  .jvmSettings(
+    Test / fork := true,
+    libraryDependencies ++= Seq(
+      "com.google.cloud.functions" % "functions-framework-api" % "1.1.4" % Provided,
+      "co.fs2" %%% "fs2-io" % fs2Version
+    )
+  )
+
+lazy val googleCloud = crossProject(JSPlatform, JVMPlatform)
+  .in(file("google-cloud"))
+  .settings(
+    name := "feral-google-cloud",
+    libraryDependencies ++= Seq(
+      "org.typelevel" %%% "cats-effect" % catsEffectVersion,
+      "org.scodec" %%% "scodec-bits" % "1.2.0",
+      "io.circe" %%% "circe-core" % circeVersion,
+      "io.circe" %%% "circe-generic" % circeVersion,
+      "org.scalameta" %%% "munit-scalacheck" % munitVersion % Test,
+      "org.typelevel" %%% "munit-cats-effect" % munitCEVersion % Test,
+      "io.circe" %%% "circe-literal" % circeVersion % Test
+    ),
+    tlVersionIntroduced := List("2.13", "3").map(_ -> "0.3.2").toMap
   )
   .settings(commonSettings)
   .jsSettings(
