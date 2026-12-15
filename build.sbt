@@ -61,7 +61,7 @@ val circeVersion = "0.14.15"
 val fs2Version = "3.16.0"
 val http4sVersion = "0.23.39"
 val natchezVersion = "0.3.10"
-val munitVersion = "1.2.0"
+val munitVersion = "1.3.1"
 val munitCEVersion = "2.2.1"
 val scalacheckEffectVersion = "2.1.0"
 
