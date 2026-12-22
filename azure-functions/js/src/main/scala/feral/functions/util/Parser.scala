@@ -16,30 +16,25 @@
 
 package feral.functions.util
 
-import org.http4s.Request
-import org.http4s.Method
-import org.http4s.Uri
-import org.http4s.Header
-import org.http4s.Headers
-import org.http4s.Response
-
-import feral.functions.facade.JSRequest
-import feral.functions.facade.JSHeaders
-import feral.functions.facade.JSReadableStream
-
-import cats.syntax.all._
-
 import cats.effect.kernel.Async
-import cats.effect.syntax.all._
-import cats.effect.std.Queue
 import cats.effect.kernel.Fiber
 import cats.effect.std.Dispatcher
-
+import cats.effect.std.Queue
+import cats.effect.syntax.all._
+import cats.syntax.all._
+import feral.functions.facade.JSHeaders
+import feral.functions.facade.JSReadableStream
+import feral.functions.facade.JSRequest
+import fs2.Stream
+import org.http4s.Header
+import org.http4s.Headers
+import org.http4s.Method
+import org.http4s.Request
+import org.http4s.Response
+import org.http4s.Uri
 import org.typelevel.ci.CIString
 
 import scala.scalajs.js
-
-import fs2.Stream
 
 import StreamUtil._
 
@@ -62,7 +57,7 @@ object Parser {
       method = method,
       uri = uri,
       headers = headers,
-      body = body 
+      body = body
     )
   }
 

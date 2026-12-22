@@ -16,23 +16,21 @@
 
 package feral.functions
 
-import scala.scalajs.js
-import scala.scalajs.js.annotation._
-
-import feral.functions.facade.InvocationContext
-import feral.functions.facade.JSRequest
-import feral.functions.util.AppConfig.buildDefaultConfig
-import feral.functions.util.AppConfig
-import feral.functions.util.Parser
-
-import org.http4s.HttpApp
-
 import cats.effect.IO
 import cats.effect.Resource
-import cats.syntax.all._
-import cats.effect.unsafe.IORuntime
 import cats.effect.std.Dispatcher
+import cats.effect.unsafe.IORuntime
+import cats.syntax.all._
 import feral.functions.facade.Context
+import feral.functions.facade.InvocationContext
+import feral.functions.facade.JSRequest
+import feral.functions.util.AppConfig
+import feral.functions.util.AppConfig.buildDefaultConfig
+import feral.functions.util.Parser
+import org.http4s.HttpApp
+
+import scala.scalajs.js
+import scala.scalajs.js.annotation._
 
 abstract class IOAzureHttpFunction {
   protected def handler: Context => Resource[IO, HttpApp[IO]]

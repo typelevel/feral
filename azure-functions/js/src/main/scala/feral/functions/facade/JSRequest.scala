@@ -16,14 +16,13 @@
 
 package feral.functions.facade
 
-import scala.scalajs.js
-import scala.scalajs.js.typedarray.Uint8Array
-
-import fs2.Stream
-import fs2.Chunk
-
 import cats.effect.kernel.Async
 import cats.syntax.all._
+import fs2.Chunk
+import fs2.Stream
+
+import scala.scalajs.js
+import scala.scalajs.js.typedarray.Uint8Array
 
 @js.native
 private[functions] trait JSRequest extends js.Object {

@@ -16,12 +16,12 @@
 
 package feral.functions.util
 
-import AppConfig._
+import feral.functions.facade.InvocationContext
+import feral.functions.facade.JSRequest
 
 import scala.scalajs.js
 
-import feral.functions.facade.JSRequest
-import feral.functions.facade.InvocationContext
+import AppConfig._
 
 final case class AppConfig(
     methods: List[HttpMethod],
