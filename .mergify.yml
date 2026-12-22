@@ -20,6 +20,14 @@ pull_request_rules:
   - status-success=Test (ubuntu-22.04, 2.13, corretto@17, rootJVM)
   actions:
     merge: {}
+- name: Label azure-functions PRs
+  conditions:
+  - files~=^azure-functions/
+  actions:
+    label:
+      add:
+      - azure-functions
+      remove: []
 - name: Label examples PRs
   conditions:
   - files~=^examples/
