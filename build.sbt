@@ -307,7 +307,7 @@ lazy val googleCloud = crossProject(JSPlatform, JVMPlatform)
 lazy val azureFunctions = crossProject(JSPlatform, JVMPlatform)
   .in(file("azure-functions"))
   .settings(
-    name := "azure-functions", 
+    name := "feral-azure-functions", 
     libraryDependencies ++= Seq(
       "org.typelevel" %%% "cats-effect" % catsEffectVersion,
       "io.circe" %%% "circe-scodec" % circeVersion,
