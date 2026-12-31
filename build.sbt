@@ -78,6 +78,7 @@ lazy val root =
       lambdaCloudFormationCustomResource,
       googleCloudHttp4s,
       googleCloud,
+      azureFunctions,
       examples,
       unidocs
     )
@@ -301,4 +302,27 @@ lazy val googleCloud = crossProject(JSPlatform, JVMPlatform)
       "com.google.cloud.functions" % "functions-framework-api" % "1.1.4" % Provided,
       "co.fs2" %%% "fs2-io" % fs2Version
     )
+  )
+
+lazy val azureFunctions = crossProject(JSPlatform, JVMPlatform)
+  .in(file("azure-functions"))
+  .settings(
+    name := "feral-azure-functions",
+    libraryDependencies ++= Seq(
+      "org.typelevel" %%% "cats-effect" % catsEffectVersion,
+      "io.circe" %%% "circe-scodec" % circeVersion,
+      "org.http4s" %%% "http4s-server" % http4sVersion,
+      "co.fs2" %%% "fs2-io" % fs2Version
+    ),
+    tlVersionIntroduced := List("2.13", "3").map(_ -> "0.3.2").toMap
+  )
+  .settings(commonSettings)
+  .jsSettings(
+    libraryDependencies ++= Seq(
+    ),
+    scalaJSLinkerConfig ~= { _.withModuleKind(ModuleKind.CommonJSModule) }
+  )
+  .jvmSettings(
+    Test / fork := true,
+    libraryDependencies ++= Seq()
   )
