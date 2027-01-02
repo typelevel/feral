@@ -12,12 +12,12 @@ pull_request_rules:
   - or:
     - body~=labels:.*early-semver-patch
     - body~=labels:.*early-semver-minor
-  - status-success=Test (ubuntu-22.04, 2.12, corretto@11, rootSbtScalafix)
-  - status-success=Test (ubuntu-22.04, 3, corretto@11, rootJS)
-  - status-success=Test (ubuntu-22.04, 3, corretto@11, rootJVM)
-  - status-success=Test (ubuntu-22.04, 2.13, corretto@11, rootJS)
-  - status-success=Test (ubuntu-22.04, 2.13, corretto@11, rootJVM)
-  - status-success=Test (ubuntu-22.04, 2.13, corretto@17, rootJVM)
+  - status-success=Test (ubuntu-24.04, 2.12, corretto@11, rootSbtScalafix)
+  - status-success=Test (ubuntu-24.04, 3, corretto@11, rootJS)
+  - status-success=Test (ubuntu-24.04, 3, corretto@11, rootJVM)
+  - status-success=Test (ubuntu-24.04, 2.13, corretto@11, rootJS)
+  - status-success=Test (ubuntu-24.04, 2.13, corretto@11, rootJVM)
+  - status-success=Test (ubuntu-24.04, 2.13, corretto@17, rootJVM)
   actions:
     merge: {}
 - name: Label examples PRs
